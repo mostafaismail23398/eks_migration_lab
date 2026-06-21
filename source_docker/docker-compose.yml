@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  web_app:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./html:/usr/share/nginx/html
+    environment:
+      - REDIS_HOST=cache_backend
+
+  cache_backend:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
