@@ -17,20 +17,20 @@ spec:
     spec:
       containers:
       - name: web-app
-        image: nginx:alpine
-        resources: # Resource Management (Audit requirement)
+        image: nginxinc/nginx-unprivileged:alpine # 💡 الصورة الرسمية الآمنة وغير المميّزة
+        resources:
           limits:
             cpu: "500m"
             memory: "512Mi"
           requests:
             cpu: "250m"
             memory: "256Mi"
-        securityContext: # Hardening requirement
+        securityContext:
           allowPrivilegeEscalation: false
           runAsNonRoot: true
-          runAsUser: 1000
+          runAsUser: 101 # 💡 يوزر الـ nginx الافتراضي جوة الصورة دي
         ports:
-        - containerPort: 80
+        - containerPort: 8080 # 💡 البورت غير المميز (أكبر من 1024)
         env:
         - name: REDIS_HOST
           value: "redis-service"
@@ -44,6 +44,6 @@ spec:
   type: ClusterIP # Internal Networking
   ports:
   - port: 80
-    targetPort: 80
+    targetPort: 8080
   selector:
     app: web-app
